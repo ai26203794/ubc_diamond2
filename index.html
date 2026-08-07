@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Finder | Find Your Perfect Diamond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 3H18L22 9L12 21L2 9L6 3Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M2 9H22M9 3L6 9L12 21L18 9L15 3M6 3L12 9L18 3" stroke="currentColor" stroke-width="0.75" opacity="0.65"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">Diamond Finder</span>
+        <span class="brand-tagline">Curated Fine Diamonds, Matched to You</span>
+      </div>
+    </div>
+    <div class="header-stats" id="headerStats">
+      <div class="hstat">
+        <span class="hstat-value" id="hstatCount">–</span>
+        <span class="hstat-label">Diamonds in Collection</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="app-layout">
+
+  <!-- ============ SIDEBAR FILTERS ============ -->
+  <aside class="filters-panel">
+    <div class="filters-scroll">
+
+      <div class="filter-group">
+        <div class="filter-group-title">Budget</div>
+        <div class="range-display">
+          <span id="priceMinLabel">$0</span>
+          <span class="range-dash">–</span>
+          <span id="priceMaxLabel">$0</span>
+        </div>
+        <div class="dual-slider" id="priceSlider">
+          <div class="dual-slider-track"></div>
+          <div class="dual-slider-range" id="priceRangeFill"></div>
+          <input type="range" id="priceMin" class="dual-range dual-range-min">
+          <input type="range" id="priceMax" class="dual-range dual-range-max">
+        </div>
+        <div class="budget-quickpicks" id="budgetQuickpicks">
+          <button type="button" data-max="1000">Under $1K</button>
+          <button type="button" data-max="5000">Under $5K</button>
+          <button type="button" data-max="10000">Under $10K</button>
+          <button type="button" data-max="999999999">Any</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Carat Weight</div>
+        <div class="range-display">
+          <span id="caratMinLabel">0</span>
+          <span class="range-dash">–</span>
+          <span id="caratMaxLabel">0</span>
+        </div>
+        <div class="dual-slider" id="caratSlider">
+          <div class="dual-slider-track"></div>
+          <div class="dual-slider-range" id="caratRangeFill"></div>
+          <input type="range" id="caratMin" class="dual-range dual-range-min">
+          <input type="range" id="caratMax" class="dual-range dual-range-max">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Shape</div>
+        <div class="shape-grid" id="shapeGrid"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">Cut</div>
+        <div class="chip-row" id="cutChips"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">
+          Color
+          <span class="filter-hint">D = colorless &nbsp;·&nbsp; K = faint</span>
+        </div>
+        <div class="range-display">
+          <span id="colorMinLabel">D</span>
+          <span class="range-dash">–</span>
+          <span id="colorMaxLabel">K</span>
+        </div>
+        <div class="dual-slider" id="colorSlider">
+          <div class="dual-slider-track"></div>
+          <div class="dual-slider-range" id="colorRangeFill"></div>
+          <input type="range" id="colorMin" class="dual-range dual-range-min" min="0" max="7" step="1">
+          <input type="range" id="colorMax" class="dual-range dual-range-max" min="0" max="7" step="1">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-title">
+          Clarity
+          <span class="filter-hint">FL = flawless &nbsp;·&nbsp; SI2 = included</span>
+        </div>
+        <div class="range-display">
+          <span id="clarityMinLabel">FL</span>
+          <span class="range-dash">–</span>
+          <span id="clarityMaxLabel">SI2</span>
+        </div>
+        <div class="dual-slider" id="claritySlider">
+          <div class="dual-slider-track"></div>
+          <div class="dual-slider-range" id="clarityRangeFill"></div>
+          <input type="range" id="clarityMin" class="dual-range dual-range-min" min="0" max="7" step="1">
+          <input type="range" id="clarityMax" class="dual-range dual-range-max" min="0" max="7" step="1">
+        </div>
+      </div>
+
+      <div class="filter-group filter-group-advanced">
+        <button type="button" class="advanced-toggle" id="advancedToggle">
+          <span>Advanced filters</span>
+          <svg viewBox="0 0 12 8" class="chevron"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="advanced-body" id="advancedBody">
+          <div class="filter-subgroup">
+            <div class="filter-subtitle">Polish</div>
+            <div class="chip-row" id="polishChips"></div>
+          </div>
+          <div class="filter-subgroup">
+            <div class="filter-subtitle">Symmetry</div>
+            <div class="chip-row" id="symmetryChips"></div>
+          </div>
+          <div class="filter-subgroup">
+            <div class="filter-subtitle">Fluorescence</div>
+            <div class="chip-row" id="fluorChips"></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="reset-btn" id="resetFilters">Reset all filters</button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main-content">
+
+    <!-- Summary cards -->
+    <section class="summary-row" id="summaryRow">
+      <div class="summary-card">
+        <div class="summary-label">Matches</div>
+        <div class="summary-value" id="sumMatches">0</div>
+        <div class="summary-sub" id="sumMatchesSub">of 0 diamonds</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Avg. Price</div>
+        <div class="summary-value" id="sumAvgPrice">$0</div>
+        <div class="summary-sub" id="sumPriceRange">–</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Avg. Price / Carat</div>
+        <div class="summary-value" id="sumPricePerCarat">$0</div>
+        <div class="summary-sub">value benchmark</div>
+      </div>
+      <div class="summary-card summary-card-highlight" id="bestValueCard">
+        <div class="summary-label">Best Value Pick</div>
+        <div class="summary-value" id="sumBestValue">–</div>
+        <div class="summary-sub" id="sumBestValueSub">highest quality-per-dollar</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-row">
+      <div class="chart-card chart-card-wide">
+        <div class="chart-card-header">
+          <h3>Price vs. Carat</h3>
+          <span class="chart-card-hint">Each dot is a diamond in your current results · color = clarity</span>
+        </div>
+        <div id="scatterChart" class="chart-svg-wrap"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3>Avg. Price by Shape</h3>
+          <span class="chart-card-hint">Within your filters</span>
+        </div>
+        <div id="barChart" class="chart-svg-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Results table -->
+    <section class="results-card">
+      <div class="results-header">
+        <h3>Matching Diamonds</h3>
+        <div class="results-controls">
+          <label class="sort-label">
+            Sort by
+            <select id="sortSelect">
+              <option value="value_desc">Best value (quality / $)</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="carat_desc">Carat: High to Low</option>
+              <option value="ppc_asc">Price per carat: Low to High</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Shape</th>
+              <th>Carat</th>
+              <th>Cut</th>
+              <th>Color</th>
+              <th>Clarity</th>
+              <th>Price</th>
+              <th>Price / Ct</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <button type="button" id="loadMoreBtn" class="load-more-btn">Show more results</button>
+        <span id="tableCountLabel" class="table-count-label"></span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ DETAIL MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
